@@ -1,0 +1,23 @@
+# Changelog
+
+## 0.2.0
+
+The first release since 0.1.0. **Upgrade note:** CommonJS consumers now get a real
+CommonJS build (`dist/index.cjs`) through the `exports` map; ESM imports are
+unchanged.
+
+### Fixed
+- **Locales were silently hidden.** 0.1.0 dropped any tag outside `xx` / `xx-YY`
+  (`zh-Hans`, `es-419`, `sr-Latn`, `fil`…) from the switcher. Every well-formed
+  BCP-47 tag is now accepted, and a regional `currentLocale` (`en-US`) resolves to
+  the matching list entry (`en`).
+- Keyboard and screen-reader support: a real WAI-ARIA listbox (arrow keys,
+  Home/End, Escape, focus return), labelled trigger.
+- Analytics: events flush on page hide (`sendBeacon`), are deduplicated under React
+  StrictMode, and never send query strings.
+- Native language names (endonyms) in the list; no dark-theme flash on load.
+- Ships `"use client"` for the Next.js App Router; correct `types` ordering.
+
+### Added
+- Right-to-left layout for RTL locales (Arabic, Hebrew, Persian, Urdu…) and an
+  exported `localeDirection()` helper.
