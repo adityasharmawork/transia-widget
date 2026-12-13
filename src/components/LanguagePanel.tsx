@@ -14,6 +14,10 @@ interface LanguagePanelProps {
   showBranding: boolean;
   /** id referenced by the trigger's aria-controls */
   listboxId: string;
+  /** The listbox's label in the active language. */
+  selectLanguageLabel: string;
+  /** The language that label is written in (screen-reader voice). */
+  labelLang: string;
 }
 
 function LanguageOption({
@@ -102,6 +106,8 @@ export function LanguagePanel({
   showFlags,
   showBranding,
   listboxId,
+  selectLanguageLabel,
+  labelLang,
 }: LanguagePanelProps) {
   const isDark = theme === "dark";
   const isTop = position.startsWith("top");
@@ -169,7 +175,8 @@ export function LanguagePanel({
       <div
         id={listboxId}
         role="listbox"
-        aria-label="Select language"
+        aria-label={selectLanguageLabel}
+        lang={labelLang}
         dir={direction}
         onKeyDown={handleKeyDown}
         style={{

@@ -1,6 +1,6 @@
 {
   "name": "transia-widget",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Floating language switcher widget for Transia-powered multilingual websites",
   "type": "module",
   "main": "./dist/index.cjs",

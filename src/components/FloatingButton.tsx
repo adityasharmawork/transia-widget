@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { getLocaleInfo } from "../flags.js";
+import type { ResolvedLabels } from "../labels.js";
 import type { Direction } from "../direction.js";
 
 interface FloatingButtonProps {
@@ -13,6 +14,8 @@ interface FloatingButtonProps {
   /** id of the listbox this button controls (aria-controls) */
   controlsId: string;
   buttonRef?: React.Ref<HTMLButtonElement>;
+  /** Labels in the active language (see labels.ts). */
+  labels: ResolvedLabels;
 }
 
 const positionStyles: Record<string, React.CSSProperties> = {
@@ -31,9 +34,15 @@ export function FloatingButton({
   direction,
   controlsId,
   buttonRef,
+  labels,
 }: FloatingButtonProps) {
   const [isHovered, setIsHovered] = useState(false);
-  const { flag, name } = getLocaleInfo(currentLocale);
+  // The label speaks the active language, so the language is named in it too
+  // ("Cambiar idioma (actual: Español)"), as the list does — in English when
+  // the labels fell back to English.
+  const info = getLocaleInfo(currentLocale);
+  const flag = info.flag;
+  const name = labels.lang === "en" ? info.name : info.nativeName;
   const isDark = theme === "dark";
 
   const transform = isHovered ? "scale(1.05)" : isOpen ? "scale(0.95)" : "scale(1)";
@@ -47,7 +56,8 @@ export function FloatingButton({
       ref={buttonRef}
       dir={direction}
       onClick={onClick}
-      aria-label={`Switch language (current: ${name})`}
+      aria-label={`${labels.switchLanguage} (${labels.current}: ${name})`}
+      lang={labels.lang}
       aria-haspopup="listbox"
       aria-expanded={isOpen}
       aria-controls={isOpen ? controlsId : undefined}
