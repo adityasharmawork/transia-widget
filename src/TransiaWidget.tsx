@@ -4,6 +4,7 @@ import { LanguagePanel } from "./components/LanguagePanel.js";
 import { trackEvent } from "./analytics.js";
 import { sanitizeLocales, resolveActiveLocale } from "./locale.js";
 import { localeDirection } from "./direction.js";
+import { widgetLabels, type WidgetLabels } from "./labels.js";
 
 export interface TransiaWidgetProps {
   locales: string[];
@@ -14,6 +15,8 @@ export interface TransiaWidgetProps {
   showFlags?: boolean;
   showBranding?: boolean;
   projectId?: string;
+  /** Override the switcher's own (screen-reader) labels; defaults follow the active language. */
+  labels?: Partial<WidgetLabels>;
 }
 
 function useResolvedTheme(theme: "auto" | "light" | "dark"): "light" | "dark" {
@@ -49,6 +52,7 @@ export function TransiaWidget({
   showFlags = true,
   showBranding = true,
   projectId,
+  labels,
 }: TransiaWidgetProps) {
   // Keep only valid, de-duplicated BCP-47 tags (memoized so it's a stable dep).
   const locales = useMemo(
@@ -129,6 +133,7 @@ export function TransiaWidget({
   // Direction of the *active* locale drives the widget chrome's mirroring.
   // (Each option label gets its own direction inside LanguagePanel.)
   const direction = localeDirection(activeLocale);
+  const text = widgetLabels(activeLocale, labels);
 
   return (
     <div ref={panelRef}>
@@ -141,6 +146,7 @@ export function TransiaWidget({
         direction={direction}
         controlsId={listboxId}
         buttonRef={triggerRef}
+        labels={text}
       />
 
       {isOpen && (
@@ -154,6 +160,7 @@ export function TransiaWidget({
           showFlags={showFlags}
           showBranding={showBranding}
           listboxId={listboxId}
+          selectLanguageLabel={text.selectLanguage}
         />
       )}
     </div>

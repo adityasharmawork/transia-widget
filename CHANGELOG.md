@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.1
+
+### Fixed
+- The switcher's screen-reader labels speak the active language: "Cambiar idioma
+  (actual: Español)" instead of "Switch language (current: Spanish)" for every
+  user. Built in for ~30 languages (English fallback); the current language is
+  named in its own language, as in the list.
+
+### Added
+- `labels` prop to override them, and an exported `widgetLabels()` helper.
+
 ## 0.2.0
 
 The first release since 0.1.0. **Upgrade note:** CommonJS consumers now get a real
