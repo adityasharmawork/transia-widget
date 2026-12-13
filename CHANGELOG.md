@@ -5,8 +5,10 @@
 ### Fixed
 - The switcher's screen-reader labels speak the active language: "Cambiar idioma
   (actual: Español)" instead of "Switch language (current: Spanish)" for every
-  user. Built in for ~30 languages (English fallback); the current language is
-  named in its own language, as in the list.
+  user. Built in for ~30 languages (English fallback, also on engines without
+  `Intl.Locale`); the current language is named in its own language, as in the
+  list (in English when the labels fall back to English). The trigger and the
+  list carry `lang`, so screen readers use the matching voice.
 
 ### Added
 - `labels` prop to override them, and an exported `widgetLabels()` helper.

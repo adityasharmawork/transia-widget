@@ -43,3 +43,44 @@ describe("widget labels follow the active language", () => {
     expect(screen.getByRole("button", { name: "Idioma del sitio (actual: Español)" })).toBeTruthy();
   });
 });
+
+describe("cycle-4 review — voice, fallback name, old browsers, wording", () => {
+  it("the trigger and the list carry lang (screen readers pick the right voice); each option its own", async () => {
+    show("es");
+    const trigger = screen.getAllByRole("button").find((b) => b.getAttribute("aria-haspopup") === "listbox")!;
+    expect(trigger.getAttribute("lang")).toBe("es");
+    await userEvent.setup().click(trigger);
+    expect(screen.getByRole("listbox").getAttribute("lang")).toBe("es");
+    const ar = screen.getAllByRole("option").find((o) => o.getAttribute("lang") === "ar" || o.querySelector('[lang="ar"]'));
+    expect(ar).toBeTruthy();
+  });
+
+  it("when the labels fall back to English, the current language is named in English too", () => {
+    render(<TransiaWidget locales={["en", "sw"]} currentLocale="sw" onLocaleChange={vi.fn()} />);
+    const trigger = screen.getAllByRole("button").find((b) => b.getAttribute("aria-haspopup") === "listbox")!;
+    expect(trigger.getAttribute("aria-label")).toMatch(/^Switch language \(current: /);
+    expect(trigger.getAttribute("aria-label")).not.toMatch(/Kiswahili/);
+  });
+
+  it("works without Intl.Locale (older Safari): base language + zh Traditional by region", () => {
+    const original = Intl.Locale;
+    // @ts-expect-error simulate an old engine
+    delete (Intl as any).Locale;
+    try {
+      expect(widgetLabels("es-MX").switchLanguage).toBe("Cambiar idioma");
+      expect(widgetLabels("zh-TW").switchLanguage).toBe("切換語言");
+      expect(widgetLabels("zh-CN").switchLanguage).toBe("切换语言");
+    } finally {
+      (Intl as any).Locale = original;
+    }
+  });
+
+  it("reviewed wording", () => {
+    expect(widgetLabels("ar").selectLanguage).toBe("اختيار اللغة");
+    expect(widgetLabels("tr")).toMatchObject({ switchLanguage: "Dili değiştirin", current: "mevcut" });
+    expect(widgetLabels("nl").current).toBe("huidige");
+    expect(widgetLabels("ro").current).toBe("actuală");
+    expect(widgetLabels("nn")).toMatchObject({ switchLanguage: "Byt språk", current: "noverande", selectLanguage: "Vel språk" });
+    expect(widgetLabels("ja").switchLanguage).toBe("言語の切り替え");
+  });
+});

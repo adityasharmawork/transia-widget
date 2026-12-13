@@ -161,6 +161,7 @@ export function TransiaWidget({
           showBranding={showBranding}
           listboxId={listboxId}
           selectLanguageLabel={text.selectLanguage}
+          labelLang={text.lang}
         />
       )}
     </div>

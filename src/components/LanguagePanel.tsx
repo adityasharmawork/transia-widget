@@ -16,6 +16,8 @@ interface LanguagePanelProps {
   listboxId: string;
   /** The listbox's label in the active language. */
   selectLanguageLabel: string;
+  /** The language that label is written in (screen-reader voice). */
+  labelLang: string;
 }
 
 function LanguageOption({
@@ -105,6 +107,7 @@ export function LanguagePanel({
   showBranding,
   listboxId,
   selectLanguageLabel,
+  labelLang,
 }: LanguagePanelProps) {
   const isDark = theme === "dark";
   const isTop = position.startsWith("top");
@@ -173,6 +176,7 @@ export function LanguagePanel({
         id={listboxId}
         role="listbox"
         aria-label={selectLanguageLabel}
+        lang={labelLang}
         dir={direction}
         onKeyDown={handleKeyDown}
         style={{

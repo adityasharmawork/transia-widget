@@ -59,7 +59,7 @@ import { createI18nextProps } from "transia-widget/i18next";
 | `showFlags` | `boolean` | `true` | Show flag emoji icons |
 | `showBranding` | `boolean` | `true` | Show Powered by Transia footer |
 | `projectId` | `string?` | - | Public key for analytics |
-| `labels` | `{ switchLanguage?, current?, selectLanguage? }` | active language | Override the switcher's screen-reader labels (built in for ~30 languages, English fallback) |
+| `labels` | `{ switchLanguage?, current?, selectLanguage? }` | active language | Override the switcher's screen-reader labels (built in for ~30 languages, English fallback). Pass the set for the active locale, e.g. `labels={myLabels[locale]}` |
 
 ## Right-to-left (RTL)
 
